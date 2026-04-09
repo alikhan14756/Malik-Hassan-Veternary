@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - VetCare Plus | Dr. Malik Hassan</title>
+    <meta name="description" content="Contact Dr. Malik Hassan for veterinary services. Location: Haji Zai Stop, Near Government High School of Hajizai. WhatsApp: +92 316 5956732">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a9b7f',
+                        'primary-dark': '#147a63',
+                        secondary: '#f3f3f3',
+                        heading: '#000000',
+                        body: '#333333',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        lato: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideInUp 0.6s ease-out forwards; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #1a9b7f;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a9b7f 0%, #147a63 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 155, 127, 0.3);
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(26, 155, 127, 0.15);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #1a9b7f;
+            box-shadow: 0 0 0 3px rgba(26, 155, 127, 0.1);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body class="bg-white text-body overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-white text-lg"></i>
+                    </div>
+                    <span class="font-poppins font-bold text-xl text-heading">VetCare<span class="text-primary">Plus</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">About</a>
+                    <a href="services.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Services</a>
+                    <a href="shop.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Shop</a>
+                    <a href="contact.html" class="nav-link active font-medium text-heading hover:text-primary transition-colors">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="contact.html" class="btn-primary px-6 py-2.5 rounded-full text-white font-medium text-sm">Book Appointment</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-heading text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block py-2 text-heading font-medium hover:text-primary">Home</a>
+                <a href="about.html" class="block py-2 text-heading font-medium hover:text-primary">About</a>
+                <a href="services.html" class="block py-2 text-heading font-medium hover:text-primary">Services</a>
+                <a href="shop.html" class="block py-2 text-heading font-medium hover:text-primary">Shop</a>
+                <a href="contact.html" class="block py-2 text-heading font-medium hover:text-primary">Contact</a>
+                <a href="contact.html" class="block btn-primary px-6 py-2.5 rounded-full text-white font-medium text-center mt-4">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-primary/10 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-heading mb-4 animate-slide-up">Contact Us</h1>
+            <nav class="flex justify-center items-center space-x-2 text-sm">
+                <a href="index.html" class="text-gray-500 hover:text-primary">Home</a>
+                <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                <span class="text-primary">Contact</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/923165956732" target="_blank" class="contact-card bg-gray-50 rounded-2xl p-6 text-center scroll-reveal">
+                    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-whatsapp text-green-500 text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-heading mb-1">WhatsApp</h4>
+                    <p class="text-primary font-medium">+92 316 5956732</p>
+                    <p class="text-gray-400 text-xs mt-2">Click to chat</p>
+                </a>
+
+                <!-- Phone -->
+                <a href="tel:+923165956732" class="contact-card bg-gray-50 rounded-2xl p-6 text-center scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-phone text-primary text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-heading mb-1">Phone</h4>
+                    <p class="text-primary font-medium">+92 316 5956732</p>
+                    <p class="text-gray-400 text-xs mt-2">Click to call</p>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:dr.malikhassan@vetcare.com" class="contact-card bg-gray-50 rounded-2xl p-6 text-center scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-blue-500 text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-heading mb-1">Email</h4>
+                    <p class="text-primary font-medium text-sm">dr.malikhassan@vetcare.com</p>
+                    <p class="text-gray-400 text-xs mt-2">Click to email</p>
+                </a>
+
+                <!-- Location -->
+                <div class="contact-card bg-gray-50 rounded-2xl p-6 text-center scroll-reveal" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-red-500 text-2xl"></i>
+                    </div>
+                    <h4 class="font-semibold text-heading mb-1">Location</h4>
+                    <p class="text-gray-600 text-sm">Haji Zai Stop, Near Govt High School</p>
+                    <p class="text-gray-400 text-xs mt-2">Hajizai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="scroll-reveal">
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Get in Touch</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-heading mt-2 mb-4">Send Us a Message</h2>
+                    <p class="text-gray-600 mb-8">Have questions or need to book an appointment? Fill out the form below and we'll get back to you as soon as possible.</p>
+
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-heading mb-2">Your Name</label>
+                                <input type="text" name="name" required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-heading mb-2">Phone Number</label>
+                                <input type="tel" name="phone" required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none" placeholder="Enter your phone">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-heading mb-2">Email Address</label>
+                            <input type="email" name="email" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-heading mb-2">Animal Type</label>
+                            <select name="animal" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none">
+                                <option value="">Select animal type</option>
+                                <option value="cow">Cow</option>
+                                <option value="buffalo">Buffalo</option>
+                                <option value="sheep">Sheep</option>
+                                <option value="goat">Goat</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-heading mb-2">Message</label>
+                            <textarea name="message" rows="4" required class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none resize-none" placeholder="Describe your concern or request..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-4 rounded-xl text-white font-semibold flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Map & Working Hours -->
+                <div class="scroll-reveal">
+                    <!-- Map -->
+                   <div class="map-container h-80 mb-8 shadow-lg">
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3325.5!2d71.5972858!3d34.1694448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38d941006aa39f01%3A0x5f6e6d92adf96264!2sHaji%20zai!5e0!3m2!1sen!2spk!4v1744145000000"
+        width="100%" 
+        height="100%" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade"
+        title="VetCare Plus Location">
+    </iframe>
+</div>
+
+                    <!-- Working Hours -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm">
+                        <h3 class="font-semibold text-heading mb-4 flex items-center">
+                            <i class="fas fa-clock text-primary mr-2"></i>
+                            Working Hours
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Monday - Saturday</span>
+                                <span class="font-medium text-heading">9:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                <span class="text-gray-600">Sunday</span>
+                                <span class="font-medium text-red-500">Closed</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-gray-600">Emergency Services</span>
+                                <span class="font-medium text-green-500">24/7 Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact Buttons -->
+    <section class="py-12 bg-white border-t">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8 scroll-reveal">
+                <h3 class="text-xl font-semibold text-heading">Quick Contact Options</h3>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 scroll-reveal">
+                <a href="https://wa.me/923165956732" target="_blank" class="flex items-center px-6 py-3 bg-green-500 text-white rounded-full hover:bg-green-600 transition-all">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Chat on WhatsApp
+                </a>
+                <a href="tel:+923165956732" class="flex items-center px-6 py-3 bg-primary text-white rounded-full hover:bg-primary-dark transition-all">
+                    <i class="fas fa-phone mr-2"></i>
+                    Call Now
+                </a>
+                <a href="sms:+923165956732" class="flex items-center px-6 py-3 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-all">
+                    <i class="fas fa-sms mr-2"></i>
+                    Send SMS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 scroll-reveal">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-heading mt-2 mb-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white rounded-xl p-6 shadow-sm scroll-reveal">
+                    <h4 class="font-semibold text-heading mb-2 flex items-start">
+                        <i class="fas fa-question-circle text-primary mr-3 mt-1"></i>
+                        What animals do you treat?
+                    </h4>
+                    <p class="text-gray-600 ml-8">We provide veterinary care for all animals including cows, buffalos, sheep, goats, cats, dogs, and other livestock and pets.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm scroll-reveal" style="transition-delay: 0.1s;">
+                    <h4 class="font-semibold text-heading mb-2 flex items-start">
+                        <i class="fas fa-question-circle text-primary mr-3 mt-1"></i>
+                        Do you offer home visits?
+                    </h4>
+                    <p class="text-gray-600 ml-8">Yes, we offer home visits for large animals and emergency cases. Please call us to schedule a visit.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm scroll-reveal" style="transition-delay: 0.2s;">
+                    <h4 class="font-semibold text-heading mb-2 flex items-start">
+                        <i class="fas fa-question-circle text-primary mr-3 mt-1"></i>
+                        What are your consultation charges?
+                    </h4>
+                    <p class="text-gray-600 ml-8">Our consultation fees vary based on the type of animal and service required. Please contact us for detailed pricing.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm scroll-reveal" style="transition-delay: 0.3s;">
+                    <h4 class="font-semibold text-heading mb-2 flex items-start">
+                        <i class="fas fa-question-circle text-primary mr-3 mt-1"></i>
+                        Do you sell veterinary medicines?
+                    </h4>
+                    <p class="text-gray-600 ml-8">Yes, our shop stocks a wide range of veterinary medicines, vaccines, feed supplements, and pet food.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 scroll-reveal">Need Emergency Veterinary Care?</h2>
+            <p class="text-white/80 text-lg mb-8 scroll-reveal">We're available 24/7 for emergency situations. Don't hesitate to contact us.</p>
+            <div class="flex flex-wrap justify-center gap-4 scroll-reveal">
+                <a href="tel:+923165956732" class="px-8 py-3.5 rounded-full bg-white text-primary font-semibold hover:bg-gray-100 transition-all inline-flex items-center">
+                    <i class="fas fa-phone mr-2"></i>
+                    Call Emergency Line
+                </a>
+                <a href="https://wa.me/923165956732" target="_blank" class="px-8 py-3.5 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-primary transition-all inline-flex items-center">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    WhatsApp Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-heading text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-paw text-white text-lg"></i>
+                        </div>
+                        <span class="font-poppins font-bold text-xl">VetCare<span class="text-primary">Plus</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-4">Professional veterinary care for all animals. Your trusted partner in animal health and wellness.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="shop.html" class="text-gray-400 hover:text-primary transition-colors">Shop</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Our Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">General Checkup</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Vaccination</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Surgery</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Emergency Care</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Nutrition Advice</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                            <span class="text-gray-400 text-sm">Haji Zai Stop, Near Government High School of Hajizai</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fab fa-whatsapp text-primary"></i>
+                            <a href="https://wa.me/923165956732" class="text-gray-400 hover:text-primary transition-colors text-sm">+92 316 5956732</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <a href="mailto:dr.malikhassan@vetcare.com" class="text-gray-400 hover:text-primary transition-colors text-sm">dr.malikhassan@vetcare.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span class="text-gray-400 text-sm">Mon-Sat: 9AM - 8PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 VetCare Plus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Form Submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const animal = formData.get('animal');
+            const message = formData.get('message');
+            
+            const whatsappMessage = `Hello Dr. Malik Hassan,%0A%0AMy Name: ${name}%0APhone: ${phone}%0AAnimal Type: ${animal || 'Not specified'}%0A%0AMessage: ${message}`;
+            
+            window.open(`https://wa.me/923165956732?text=${whatsappMessage}`, '_blank');
+        });
+
+        // Scroll Reveal
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        const revealOnScroll = () => {
+            scrollRevealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('revealed');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>

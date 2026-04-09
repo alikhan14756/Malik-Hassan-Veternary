@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - VetCare Plus | Dr. Malik Hassan</title>
+    <meta name="description" content="Comprehensive veterinary services including general checkups, vaccinations, surgery, emergency care, and more.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a9b7f',
+                        'primary-dark': '#147a63',
+                        secondary: '#f3f3f3',
+                        heading: '#000000',
+                        body: '#333333',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        lato: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up { animation: slideInUp 0.6s ease-out forwards; }
+        
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #1a9b7f;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a9b7f 0%, #147a63 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 155, 127, 0.3);
+        }
+        
+        .service-card {
+            transition: all 0.4s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(26, 155, 127, 0.15);
+        }
+        .service-card:hover .service-icon {
+            background: #1a9b7f;
+            color: white;
+        }
+        
+        .service-icon {
+            transition: all 0.4s ease;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: scale(1.02);
+        }
+        .pricing-card.featured {
+            border: 2px solid #1a9b7f;
+        }
+    </style>
+</head>
+<body class="bg-white text-body overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 lg:h-20">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-paw text-white text-lg"></i>
+                    </div>
+                    <span class="font-poppins font-bold text-xl text-heading">VetCare<span class="text-primary">Plus</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Home</a>
+                    <a href="about.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">About</a>
+                    <a href="services.html" class="nav-link active font-medium text-heading hover:text-primary transition-colors">Services</a>
+                    <a href="shop.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Shop</a>
+                    <a href="contact.html" class="nav-link font-medium text-heading hover:text-primary transition-colors">Contact</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="contact.html" class="btn-primary px-6 py-2.5 rounded-full text-white font-medium text-sm">Book Appointment</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-heading text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block py-2 text-heading font-medium hover:text-primary">Home</a>
+                <a href="about.html" class="block py-2 text-heading font-medium hover:text-primary">About</a>
+                <a href="services.html" class="block py-2 text-heading font-medium hover:text-primary">Services</a>
+                <a href="shop.html" class="block py-2 text-heading font-medium hover:text-primary">Shop</a>
+                <a href="contact.html" class="block py-2 text-heading font-medium hover:text-primary">Contact</a>
+                <a href="contact.html" class="block btn-primary px-6 py-2.5 rounded-full text-white font-medium text-center mt-4">Book Appointment</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 bg-gradient-to-br from-primary/10 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-heading mb-4 animate-slide-up">Our Services</h1>
+            <nav class="flex justify-center items-center space-x-2 text-sm">
+                <a href="index.html" class="text-gray-500 hover:text-primary">Home</a>
+                <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                <span class="text-primary">Services</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <span class="text-primary font-semibold text-sm uppercase tracking-wider">What We Offer</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-heading mt-2 mb-4">Comprehensive Veterinary Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">From routine checkups to emergency surgeries, we provide a full range of veterinary services for all animals.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-stethoscope text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">General Checkup</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive health examinations for all animals including physical assessment, vital signs, and health recommendations.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Physical examination</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Vital signs monitoring</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Health certificates</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-syringe text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Vaccination</h3>
+                    <p class="text-gray-600 mb-4">Complete vaccination programs to protect your animals from common diseases and maintain herd health.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Core vaccines</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Booster schedules</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Vaccination records</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.3s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-cut text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Surgery</h3>
+                    <p class="text-gray-600 mb-4">Professional surgical services from routine procedures to complex operations with modern techniques.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Spaying & neutering</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Tumor removal</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Emergency surgery</li>
+                    </ul>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.4s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-tooth text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Dental Care</h3>
+                    <p class="text-gray-600 mb-4">Complete dental services including cleaning, extractions, and oral health maintenance for all animals.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Dental cleaning</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Tooth extractions</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Oral health check</li>
+                    </ul>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.5s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-ambulance text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Emergency Care</h3>
+                    <p class="text-gray-600 mb-4">24/7 emergency veterinary services for critical conditions, accidents, and urgent medical needs.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>24/7 availability</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Critical care</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Home visits</li>
+                    </ul>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.6s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-baby text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Reproductive Services</h3>
+                    <p class="text-gray-600 mb-4">Breeding consultation, pregnancy care, and assisted reproductive services for livestock.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Pregnancy diagnosis</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Artificial insemination</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Birthing assistance</li>
+                    </ul>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.7s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-x-ray text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Diagnostic Imaging</h3>
+                    <p class="text-gray-600 mb-4">X-ray and ultrasound services for accurate diagnosis of internal conditions and injuries.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Digital X-rays</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Ultrasound scans</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Pregnancy scans</li>
+                    </ul>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.8s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-flask text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Laboratory Tests</h3>
+                    <p class="text-gray-600 mb-4">Blood tests, urine analysis, and other diagnostic tests for accurate disease detection.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Blood work</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Parasite testing</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Disease screening</li>
+                    </ul>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card bg-gray-50 rounded-2xl p-8 scroll-reveal" style="transition-delay: 0.9s;">
+                    <div class="service-icon w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-home text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-heading mb-3">Home Visits</h3>
+                    <p class="text-gray-600 mb-4">Convenient veterinary services at your doorstep for large animals and multiple pets.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Farm visits</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>House calls</li>
+                        <li class="flex items-center"><i class="fas fa-check text-primary mr-2"></i>Mobile clinic</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Animals Section -->
+    <section class="py-20 bg-gradient-to-br from-primary/5 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Farm Animal Care</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-heading mt-2 mb-4">Specialized Care for Large Animals</h2>
+                    <p class="text-gray-600 mb-6">We understand the unique needs of farm animals. Our large animal veterinary services are designed to keep your livestock healthy and productive.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-cow text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-heading">Cattle Care</h4>
+                                <p class="text-gray-500 text-sm">Mastitis treatment, fertility management, hoof care, and milk fever treatment.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-horse text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-heading">Buffalo Services</h4>
+                                <p class="text-gray-500 text-sm">Reproductive health, nutrition counseling, and disease prevention programs.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-kiwi-bird text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-heading">Small Ruminants</h4>
+                                <p class="text-gray-500 text-sm">Sheep and goat health management, parasite control, and vaccination.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 scroll-reveal">
+                    <img src="animal-cow.jpg" alt="Cattle" class="rounded-2xl shadow-lg">
+                    <img src="animal-buffalo.jpg" alt="Buffalo" class="rounded-2xl shadow-lg mt-8">
+                    <img src="animal-sheep.jpg" alt="Sheep" class="rounded-2xl shadow-lg -mt-8">
+                    <img src="animal-goat.jpg" alt="Goat" class="rounded-2xl shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Care Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1 scroll-reveal">
+                    <img src="animal-pets.jpg" alt="Pets" class="rounded-3xl shadow-2xl">
+                </div>
+
+                <div class="order-1 lg:order-2 scroll-reveal">
+                    <span class="text-primary font-semibold text-sm uppercase tracking-wider">Pet Care</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-heading mt-2 mb-4">Loving Care for Your Pets</h2>
+                    <p class="text-gray-600 mb-6">Your furry friends deserve the best care. We provide comprehensive veterinary services for cats and dogs with a gentle, loving approach.</p>
+                    
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-paw text-primary text-xl mb-2"></i>
+                            <h4 class="font-semibold text-heading">Puppy/Kitten Care</h4>
+                            <p class="text-gray-500 text-sm">Initial vaccinations and wellness checks</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-heart text-primary text-xl mb-2"></i>
+                            <h4 class="font-semibold text-heading">Senior Pet Care</h4>
+                            <p class="text-gray-500 text-sm">Specialized care for aging pets</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-bug text-primary text-xl mb-2"></i>
+                            <h4 class="font-semibold text-heading">Parasite Control</h4>
+                            <p class="text-gray-500 text-sm">Flea, tick, and worm prevention</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <i class="fas fa-cut text-primary text-xl mb-2"></i>
+                            <h4 class="font-semibold text-heading">Grooming Advice</h4>
+                            <p class="text-gray-500 text-sm">Skin and coat health guidance</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-primary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4 scroll-reveal">Book Your Appointment Today</h2>
+            <p class="text-white/80 text-lg mb-8 scroll-reveal">Give your animals the care they deserve. Schedule a consultation with Dr. Malik Hassan.</p>
+            <div class="flex flex-wrap justify-center gap-4 scroll-reveal">
+                <a href="contact.html" class="px-8 py-3.5 rounded-full bg-white text-primary font-semibold hover:bg-gray-100 transition-all inline-flex items-center">
+                    <i class="fas fa-calendar-check mr-2"></i>
+                    Book Now
+                </a>
+                <a href="https://wa.me/923165956732" target="_blank" class="px-8 py-3.5 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-primary transition-all inline-flex items-center">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-heading text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="index.html" class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-paw text-white text-lg"></i>
+                        </div>
+                        <span class="font-poppins font-bold text-xl">VetCare<span class="text-primary">Plus</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm mb-4">Professional veterinary care for all animals. Your trusted partner in animal health and wellness.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Services</a></li>
+                        <li><a href="shop.html" class="text-gray-400 hover:text-primary transition-colors">Shop</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Our Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">General Checkup</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Vaccination</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Surgery</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Emergency Care</a></li>
+                        <li><a href="services.html" class="text-gray-400 hover:text-primary transition-colors">Nutrition Advice</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                            <span class="text-gray-400 text-sm">Haji Zai Stop, Near Government High School of Hajizai</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fab fa-whatsapp text-primary"></i>
+                            <a href="https://wa.me/923165956732" class="text-gray-400 hover:text-primary transition-colors text-sm">+92 316 5956732</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <a href="mailto:dr.malikhassan@vetcare.com" class="text-gray-400 hover:text-primary transition-colors text-sm">dr.malikhassan@vetcare.com</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-clock text-primary"></i>
+                            <span class="text-gray-400 text-sm">Mon-Sat: 9AM - 8PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-gray-400 text-sm">&copy; 2024 VetCare Plus. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        const revealOnScroll = () => {
+            scrollRevealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('revealed');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+</body>
+</html>
